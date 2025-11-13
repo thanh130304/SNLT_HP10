@@ -1,0 +1,15 @@
+body {
+  background-color: #f8fafc;
+}
+
+.navbar {
+  background: linear-gradient(90deg, #007bff, #00aaff);
+}
+
+.card {
+  border-radius: 10px;
+  transition: transform .2s;
+}
+.card:hover {
+  transform: translateY(-4px);
+}

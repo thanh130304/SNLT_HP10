@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="text-center mt-5">
+  {% if user.avatar %}
+    <img src="{{ url_for('static', filename='uploads/' + user.avatar) }}" class="rounded-circle mb-3" width="150" height="150">
+  {% else %}
+    <img src="https://via.placeholder.com/150" class="rounded-circle mb-3">
+  {% endif %}
+  <h2 class="fw-bold text-uppercase">{{ user.name }}</h2>
+  <p><strong>Số điện thoại:</strong> {{ user.phone or 'Chưa cập nhật' }}</p>
+  <p><strong>Email:</strong> {{ user.email }}</p>
+  
+  <form method="POST" enctype="multipart/form-data" class="mt-4">
+    <div class="mb-3">
+      <input type="file" name="avatar" class="form-control">
+    </div>
+    <button type="submit" class="btn btn-primary">Tải ảnh lên</button>
+  </form>
+  <a href="{{ url_for('logout') }}" class="btn btn-danger mt-3">Đăng xuất</a>
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="col-md-6 mx-auto mt-5">
+  <h3 class="text-center mb-4">Đăng nhập</h3>
+  <form method="POST">
+    <div class="mb-3">
+      <label>Email</label>
+      <input type="email" class="form-control" name="email" required>
+    </div>
+    <div class="mb-3">
+      <label>Mật khẩu</label>
+      <input type="password" class="form-control" name="password" required>
+    </div>
+    <button type="submit" class="btn btn-primary w-100">Đăng nhập</button>
+  </form>
+  <div class="text-center mt-3">
+    <span>Chưa có tài khoản? </span><a href="{{ url_for('signup') }}">Đăng ký</a>
+  </div>
+</div>
+{% endblock %}
